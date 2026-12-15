@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Cloudflare transformation urls use `/img/<options>/<publicId>` instead of `/cdn-cgi/image/<options>/<publicId>`, so they go through ContentChef's media Worker, which handles transformations and per-space analytics; the options keep the same syntax
 - A `baseUrl` override must point to a host running that Worker; untransformed media (video, raw files) is still served as `<base>/<publicId>`
+- `/cdn-cgi/image/` urls built by earlier versions keep working, but they bypass the Worker and its analytics
 
 ## [9.0.1]
 ### Fixed
