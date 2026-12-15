@@ -4,6 +4,9 @@ name: Publish to npm
 # creates one tag per bumped package, e.g. `@contentchef/contentchef-node@8.1.0`.
 # Each pushed tag triggers its own run of this workflow, which publishes ONLY the
 # package named in that tag — never the whole monorepo.
+#
+# Auth is npm trusted publishing (OIDC via `id-token: write`), configured per package
+# on npmjs.com for this workflow file. No npm token. Provenance is generated automatically.
 on:
   push:
     tags:
@@ -22,7 +25,8 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          # trusted publishing needs npm >= 11.5.1; Node 22 ships npm 10
+          node-version: '24'
           registry-url: 'https://registry.npmjs.org'
 
       - run: npm ci
@@ -49,6 +53,3 @@ jobs:
 
       - name: Publish ${{ steps.parse.outputs.package }}@${{ steps.parse.outputs.version }} (${{ steps.parse.outputs.disttag }})
         run: npm publish --workspace "${{ steps.parse.outputs.package }}" --tag "${{ steps.parse.outputs.disttag }}"
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_AUTH_TOKEN }}
-          NPM_CONFIG_PROVENANCE: 'true'
