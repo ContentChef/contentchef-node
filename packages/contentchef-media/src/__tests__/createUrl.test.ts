@@ -79,18 +79,18 @@ describe('createUrl (cloudinary)', () => {
 });
 
 describe('createUrl (cloudflare)', () => {
-    it('builds a /cdn-cgi/image/ url for images off the default base', () => {
+    it('builds a /img/ url for images off the default base', () => {
         const url = createUrl(cloudflareMedia('space/img/logo.png'), {
             resize: { width: 100, height: 200, type: 'fill' },
         });
         expect(url).toBe(
-            `${DEFAULT_CLOUDFLARE_BASE_URL}/cdn-cgi/image/width=100,height=200,fit=cover,format=auto/space/img/logo.png`,
+            `${DEFAULT_CLOUDFLARE_BASE_URL}/img/width=100,height=200,fit=cover,format=auto/space/img/logo.png`,
         );
     });
 
     it('serves images in an automatic format even without options', () => {
         expect(createUrl(cloudflareMedia('space/img/logo.png'))).toBe(
-            `${DEFAULT_CLOUDFLARE_BASE_URL}/cdn-cgi/image/format=auto/space/img/logo.png`,
+            `${DEFAULT_CLOUDFLARE_BASE_URL}/img/format=auto/space/img/logo.png`,
         );
     });
 
@@ -105,6 +105,7 @@ describe('createUrl (cloudflare)', () => {
         const url = createUrl(cloudflareMedia('space/video/clip.mp4', 'video'), { resize: { width: 100 } });
         expect(url).toBe(`${DEFAULT_CLOUDFLARE_BASE_URL}/space/video/clip.mp4`);
         expect(url).not.toContain('cdn-cgi');
+        expect(url).not.toContain('/img/');
     });
 
     it('serves raw files as plain delivery', () => {
@@ -118,7 +119,7 @@ describe('createUrl (cloudflare)', () => {
             baseUrl: 'https://cdn.example.com/',
             resize: { width: 50 },
         });
-        expect(url).toBe('https://cdn.example.com/cdn-cgi/image/width=50,format=auto/space/img/logo.png');
+        expect(url).toBe('https://cdn.example.com/img/width=50,format=auto/space/img/logo.png');
     });
 
     it('does not leak baseUrl or cloud_name into cloudflare params', () => {
@@ -127,7 +128,7 @@ describe('createUrl (cloudflare)', () => {
             cloud_name: 'x',
             resize: { width: 50 },
         });
-        expect(url).toBe('https://cdn.example.com/cdn-cgi/image/width=50,format=auto/a/b.png');
+        expect(url).toBe('https://cdn.example.com/img/width=50,format=auto/a/b.png');
     });
 });
 
@@ -140,7 +141,7 @@ describe('per-type helpers force the resource type', () => {
 
     it('imageUrl maps a cloudflare image', () => {
         expect(imageUrl(cloudflareMedia('a/b.png'), { resize: { width: 10 } })).toBe(
-            `${DEFAULT_CLOUDFLARE_BASE_URL}/cdn-cgi/image/width=10,format=auto/a/b.png`,
+            `${DEFAULT_CLOUDFLARE_BASE_URL}/img/width=10,format=auto/a/b.png`,
         );
     });
 
@@ -219,7 +220,7 @@ describe('toCloudflareOptions mapping', () => {
 describe('buildCloudflareUrl', () => {
     it('joins multiple options with commas', () => {
         const url = buildCloudflareUrl('a/b.png', { resize: { width: 100 }, format: 'auto', quality: 80 });
-        expect(url).toBe(`${DEFAULT_CLOUDFLARE_BASE_URL}/cdn-cgi/image/width=100,format=auto,quality=80/a/b.png`);
+        expect(url).toBe(`${DEFAULT_CLOUDFLARE_BASE_URL}/img/width=100,format=auto,quality=80/a/b.png`);
     });
 
     it('returns a plain delivery url when no options are given', () => {

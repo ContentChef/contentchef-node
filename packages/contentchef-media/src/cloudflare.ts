@@ -183,5 +183,5 @@ export function buildCloudflareUrl(publicId: string, options?: TransformerOption
     if (!options) {
         return `${base}/${source}`;
     }
-    return `${base}/cdn-cgi/image/${toCloudflareOptions(options).join(',')}/${source}`;
+    return `${base}/img/${toCloudflareOptions(options).join(',')}/${source}`;
 }
