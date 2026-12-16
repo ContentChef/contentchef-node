@@ -48,11 +48,11 @@ explicitly `cloudflare` is treated as Cloudinary, so existing media keep working
 
 **Transformations always use the Cloudinary option types.** For Cloudflare media they are mapped
 to [Cloudflare Image Resizing](https://developers.cloudflare.com/images/transform-images/transform-via-url/)
-parameters and rendered as `https://media.contentchef.io/cdn-cgi/image/<options>/<publicId>`.
+parameters and rendered as `https://media.contentchef.io/img/<options>/<publicId>`, which ContentChef's media Worker serves.
 For example the resized call above yields:
 
 ```
-https://media.contentchef.io/cdn-cgi/image/width=200,height=100,fit=cover,format=auto/<publicId>
+https://media.contentchef.io/img/width=200,height=100,fit=cover,format=auto/<publicId>
 ```
 
 Notes for Cloudflare media:
@@ -63,6 +63,7 @@ Notes for Cloudflare media:
   It is ignored when both sides are set.
 * The base host defaults to `https://media.contentchef.io`; override it per call with
   `{ baseUrl: 'https://your-zone.example.com' }`.
+  That host must run the same media Worker, since transformed urls use its `/img/` path.
 * Image resizing is image-only. Video and raw files are served as plain delivery urls
   (`https://media.contentchef.io/<publicId>`) with transformations ignored.
 * Only Cloudinary options with a Cloudflare counterpart are mapped (dimensions, `fit`,

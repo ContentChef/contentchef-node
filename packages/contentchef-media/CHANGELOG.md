@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [9.1.0]
+### Changed
+- Cloudflare transformation urls use `/img/<options>/<publicId>` instead of `/cdn-cgi/image/<options>/<publicId>`, so they go through ContentChef's media Worker, which handles transformations and per-space analytics; the options keep the same syntax
+- A `baseUrl` override must point to a host running that Worker; untransformed media (video, raw files) is still served as `<base>/<publicId>`
+- `/cdn-cgi/image/` urls built by earlier versions keep working, but they bypass the Worker and its analytics
+
 ## [9.0.1]
 ### Fixed
 - Cloudflare images are served with `format=auto` unless a `format` is passed, matching Cloudinary's default `f_auto`, so browsers get AVIF or WebP instead of the original format
