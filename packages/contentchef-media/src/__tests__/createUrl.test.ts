@@ -226,4 +226,14 @@ describe('buildCloudflareUrl', () => {
     it('returns a plain delivery url when no options are given', () => {
         expect(buildCloudflareUrl('space/raw/doc.pdf')).toBe(`${DEFAULT_CLOUDFLARE_BASE_URL}/space/raw/doc.pdf`);
     });
+
+    it('encodes each publicId segment as Cloudinary does, keeping the slashes', () => {
+        const publicId = 'space/my folder/a b#?%è.png';
+        const encoded = 'space/my%20folder/a%20b%23%3F%25%C3%A8.png';
+        expect(buildCloudflareUrl(publicId)).toBe(`${DEFAULT_CLOUDFLARE_BASE_URL}/${encoded}`);
+        expect(buildCloudflareUrl(publicId, { resize: { width: 100 } })).toBe(
+            `${DEFAULT_CLOUDFLARE_BASE_URL}/img/width=100,format=auto/${encoded}`,
+        );
+        expect(createUrl(cloudinaryMedia(publicId))).toContain(`/${encoded}`);
+    });
 });

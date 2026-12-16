@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [9.1.1]
+### Fixed
+- Cloudflare urls percent-encode each segment of the `publicId`, as Cloudinary urls already do, so a publicId with spaces, `#`, `?` or `%` builds a valid url that works in `srcset` too
+
 ## [9.1.0]
 ### Changed
 - Cloudflare transformation urls use `/img/<options>/<publicId>` instead of `/cdn-cgi/image/<options>/<publicId>`, so they go through ContentChef's media Worker, which handles transformations and per-space analytics; the options keep the same syntax

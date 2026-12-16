@@ -173,7 +173,7 @@ function normalizeBase(baseUrl?: string): string {
 }
 
 function normalizeSource(publicId: string): string {
-    return String(publicId).replace(/^\/+/, '');
+    return String(publicId).replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/');
 }
 
 /** Without `options` (video, raw files) the media is served as-is, since Cloudflare only transforms images. */
